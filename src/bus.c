@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <string.h>
 #include "bus.h"
 
 // Lets keep private the memory bus
@@ -12,6 +13,11 @@ uint8_t bus_read(uint16_t addr)
 void bus_write(uint16_t addr, uint8_t value)
 {
   memory[addr] = value;
+}
+
+void bus_clear(void)
+{
+  memset(memory, 0, sizeof memory);
 }
 
 uint16_t read16(uint16_t addr)
